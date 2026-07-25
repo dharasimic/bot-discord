@@ -28,7 +28,7 @@ O bot foi feito para automatizar tarefas do servidor, responder eventos, gerenci
 - `glorp/events/`: eventos e automações
 - `glorp/utils/`: utilitários internos
 - `glorp/config.json`: IDs, canais e dados de configuração
-- `glorp/.env`: variáveis sensíveis locais, como o token do bot
+- `glorp/.env`: variáveis sensíveis locais, como o token do bot e o endereço do servidor Minecraft
 
 ## Como executar
 
@@ -50,10 +50,13 @@ O bot foi feito para automatizar tarefas do servidor, responder eventos, gerenci
    copy .env.example .env
    ```
 
-4. Preencha o token do bot no arquivo `.env`:
+4. Preencha o token do bot e o endereço do servidor no arquivo `.env`:
 
    ```env
    TOKEN=seu_token_aqui
+   MINECRAFT_HOST=seu_servidor_aqui
+   MINECRAFT_PORT=27322
+   MINECRAFT_DISPLAY_IP=mine.runage.tech (ou o texto que você quiser mostrar)
    ```
 
 5. Confira se os valores em `config.json` estão corretos para o seu servidor.

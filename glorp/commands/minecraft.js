@@ -1,5 +1,7 @@
 const { EmbedBuilder } = require("discord.js");
 
+const minecraftDisplayIp = process.env.MINECRAFT_DISPLAY_IP || process.env.MINECRAFT_HOST;
+
 module.exports = (client) => {
 
     client.on("messageCreate", async (message) => {
@@ -13,7 +15,7 @@ module.exports = (client) => {
             .setTitle("⛏️ Servidor de Minecraft")
             .setDescription(
                 "### 🌐 Endereço do servidor\n" +
-                "`runage.tech`\n\n" +
+                `\`${minecraftDisplayIp || "Defina MINECRAFT_HOST no .env"}\`\n\n` +
 
                 "### 📦 Modpack\n" +
                 "https://drive.google.com/drive/folders/1HLwVr-vBhReqLKserkCbBRr3j6YR7z2y?usp=sharing\n\n" +

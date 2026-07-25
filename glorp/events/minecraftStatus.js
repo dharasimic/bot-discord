@@ -2,6 +2,10 @@ const { EmbedBuilder } = require("discord.js");
 const util = require("minecraft-server-util");
 const config = require("../config.json");
 
+const minecraftHost = process.env.MINECRAFT_HOST;
+const minecraftPort = Number(process.env.MINECRAFT_PORT || 27322);
+const minecraftDisplayIp = process.env.MINECRAFT_DISPLAY_IP || minecraftHost;
+
 module.exports = (client) => {
 
     let wasOnline = null;
@@ -10,12 +14,16 @@ module.exports = (client) => {
 
         try {
 
+            if (!minecraftHost) {
+                throw new Error("Defina MINECRAFT_HOST no arquivo .env.");
+            }
+
             const channel = await client.channels.fetch(config.minecraftStatusChannel);
             const message = await channel.messages.fetch(config.minecraftStatusMessage);
 
             const server = await util.status(
-                config.minecraftHost,
-                config.minecraftPort
+                minecraftHost,
+                minecraftPort
             );
 
             const isOnline = true;
@@ -67,7 +75,7 @@ module.exports = (client) => {
                 .addFields(
                     {
                         name: "🌐 Endereço",
-                        value: "```runage.tech```",
+                        value: `\`\`${minecraftDisplayIp}\`\``,
                         inline: false
                     },
                     {
@@ -128,7 +136,7 @@ module.exports = (client) => {
                     .addFields(
                         {
                             name: "🌐 Endereço",
-                            value: "```runage.tech```",
+                            value: `\`\`${minecraftDisplayIp}\`\``,
                             inline: false
                         }
                     )
