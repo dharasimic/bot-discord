@@ -4,14 +4,16 @@
     "memberRole": "1524418631302254766",
     "welcomeChannel": "1524412969621000294",
     "logChannel": "1524415543195602964",
-
     "farmadorAuraRole": "1524431336490663997",
     "viadoRole": "1524460653236981911",
     "sigmaRole": "1524460837849268306",
     "sixSevenRole": "1524461032678883438",
-
-    "minecraftStatusChannel": "1527010273645433002",
-    "minecraftStatusMessage": "1527010528679952496",
-    "minecraftBackOnlineChannel": "1527409970222596116",
-    "minecraftBackOnlineRole": "1527409351046992073"
+    "minecraftStatusChannel": "1577401851069079573",
+    "minecraftStatusMessage": "1581025790118600736",
+    "minecraftBackOnlineChannel": "1525153086086320158",
+    "minecraftBackOnlineRole": "1527409351046992073",
+    "steamFamilyGuild": "1524404230746673233",
+    "steamFamilyChannel": "1585838212658495538",
+    "steamFamilyRole": "1585837735854481429",
+    "steamFamilySteamId": "76561199072213525"
 }

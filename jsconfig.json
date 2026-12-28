@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "es2020"
+  },
+  "include": ["glorp/**/*.js"],
+  "exclude": ["**/node_modules/**"]
+}

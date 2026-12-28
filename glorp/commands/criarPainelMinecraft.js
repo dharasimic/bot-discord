@@ -3,6 +3,10 @@ const fs = require("fs");
 const path = require("path");
 const config = require("../config.json");
 
+const minecraftVersion = process.env.MINECRAFT_VERSION || "Não configurada";
+const minecraftLoader = process.env.MINECRAFT_LOADER || "Não configurado";
+const minecraftLoaderVersion = process.env.MINECRAFT_LOADER_VERSION || "Não configurada";
+
 module.exports = (client) => {
 
     client.on("messageCreate", async (message) => {
@@ -12,11 +16,30 @@ module.exports = (client) => {
         if (message.content !== "!painelmc") return;
 
         const embed = new EmbedBuilder()
-            .setColor("#FFA500")
-            .setTitle("🎮 Status do Servidor Minecraft")
-            .setDescription("Carregando status...")
+            .setColor("#57F287")
+            .setTitle("⛏️ Status do servidor Minecraft")
+            .setDescription(
+                "📡 Consultando o servidor... O status será atualizado automaticamente."
+            )
+            .addFields(
+                {
+                    name: "🔗 Endereço para entrar",
+                    value: `\`\`${process.env.MINECRAFT_DISPLAY_IP || process.env.MINECRAFT_HOST || "Defina MINECRAFT_HOST no .env"}\`\``,
+                    inline: false
+                },
+                {
+                    name: "🎮 Versão",
+                    value: minecraftVersion,
+                    inline: true
+                },
+                {
+                    name: "🧩 Loader",
+                    value: `${minecraftLoader} ${minecraftLoaderVersion}`,
+                    inline: true
+                }
+            )
             .setFooter({
-                text: "Atualiza automaticamente a cada 60 segundos"
+                text: "O status é atualizado automaticamente"
             })
             .setTimestamp();
 
